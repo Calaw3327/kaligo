@@ -1,43 +1,35 @@
-import sys
-
-def start_app():
-    # 景點資料庫
-    data = {
-        "文化": ["花蓮觀光糖廠", "太巴塱部落", "啄木鳥的家"],
-        "生態": ["馬太鞍濕地", "大農大富森林", "拉藍的家"]
+def guangfu_tour_guide():
+    print("--- 歡迎來到花蓮光復旅遊小助手 ---")
+    print("請選擇你感興趣的主題：")
+    print("1. 歷史文化  2. 自然生態  3. 網美拍照")
+    
+    choice = input("請輸入選項 (1-3): ")
+    
+    recommendations = {
+        "1": {
+            "title": "文化深度之旅",
+            "spots": ["光復糖廠日式宿舍", "太巴塱部落木雕"],
+            "desc": "適合喜歡歷史建築與原住民文化的你。"
+        },
+        "2": {
+            "title": "大自然呼吸之旅",
+            "spots": ["馬太鞍濕地", "大農大富平地森林"],
+            "desc": "適合想要放鬆身心，呼吸新鮮空氣的你。"
+        },
+        "3": {
+            "title": "美景紀錄之旅",
+            "spots": ["糖廠冰店", "大農大富楓林大道"],
+            "desc": "這些地方拍照超好看，記得帶閃光燈！"
+        }
     }
-
-    print("================================")
-    print("   🌟 光復旅遊自動規劃系統 🌟   ")
-    print("================================")
-
-    try:
-        # 1. 檢查天數輸入是否為數字
-        days_input = input("👉 請問您預計旅遊幾天？(請輸入數字): ")
-        days = int(days_input) 
-
-        # 2. 檢查偏好
-        pref = input("👉 您偏好的風格？(輸入 '文化' 或 '生態'): ").strip()
-
-        if pref not in data:
-            print(f"\n❌ 抱歉，目前系統只有 '文化' 或 '生態' 的選項，您輸入的是: {pref}")
-            return # 結束函式
-
-        # 3. 邏輯輸出
-        print(f"\n✅ 規劃完成！您的 {days} 天 {pref} 之旅：")
-        
-        if days == 1:
-            print(f"- 建議行程：上午前往【{data[pref][0]}】，下午造訪【{data[pref][1]}】。")
-        else:
-            print(f"- 第一天：深度體驗【{data[pref][0]}】與糖廠冰品。")
-            print(f"- 第二天：前往【{data[pref][1]}】享受森林浴與原民午餐。")
-            print(f"- 加碼推薦：不要錯過【{data[pref][2]}】！")
-
-    except ValueError:
-        print("\n❌ 錯誤：『天數』請輸入數字（例如：1 或 2），不要輸入文字。")
-    except Exception as e:
-        print(f"\n❌ 發生未知錯誤: {e}")
+    
+    if choice in recommendations:
+        rec = recommendations[choice]
+        print(f"\n【{rec['title']}】")
+        print(f"推薦景點：{', '.join(rec['spots'])}")
+        print(f"建議：{rec['desc']}")
+    else:
+        print("抱歉，請輸入正確的數字選項。")
 
 if __name__ == "__main__":
-    start_app()
-    input("\n按 Enter 鍵結束程式...") # 防止視窗閃退
+    guangfu_tour_guide()
