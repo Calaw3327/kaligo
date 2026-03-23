@@ -1,38 +1,43 @@
-import random
+import sys
 
-class GuangfuTravelBot:
-    def __init__(self):
-        self.attractions = {
-            "文化": ["花蓮觀光糖廠", "太巴塱祭祀廣場", "啄木鳥的家 (工藝)"],
-            "生態": ["馬太鞍濕地", "大農大富平地森林", "拉藍的家"],
-            "美食": ["紅瓦屋老店", "糖廠冰棒", "欣綠農園野菜"]
-        }
+def start_app():
+    # 景點資料庫
+    data = {
+        "文化": ["花蓮觀光糖廠", "太巴塱部落", "啄木鳥的家"],
+        "生態": ["馬太鞍濕地", "大農大富森林", "拉藍的家"]
+    }
 
-    def generate_plan(self, days, preference):
-        print(f"\n--- 為您量身打造的 {days} 日光復 {preference} 之旅 ---")
+    print("================================")
+    print("   🌟 光復旅遊自動規劃系統 🌟   ")
+    print("================================")
+
+    try:
+        # 1. 檢查天數輸入是否為數字
+        days_input = input("👉 請問您預計旅遊幾天？(請輸入數字): ")
+        days = int(days_input) 
+
+        # 2. 檢查偏好
+        pref = input("👉 您偏好的風格？(輸入 '文化' 或 '生態'): ").strip()
+
+        if pref not in data:
+            print(f"\n❌ 抱歉，目前系統只有 '文化' 或 '生態' 的選項，您輸入的是: {pref}")
+            return # 結束函式
+
+        # 3. 邏輯輸出
+        print(f"\n✅ 規劃完成！您的 {days} 天 {pref} 之旅：")
         
-        # 簡單的邏輯分派
         if days == 1:
-            spots = random.sample(self.attractions[preference], 2)
-            print(f"【上午】前往 {spots[0]} 感受在地魅力")
-            print(f"【午餐】推薦品嚐 {random.choice(self.attractions['美食'])}")
-            print(f"【下午】在 {spots[1]} 悠閒散步")
-        elif days >= 2:
-            print("【第一天】主打糖業歷史與濕地景觀：")
-            print(f"  - 景點：{self.attractions['文化'][0]}、{self.attractions['生態'][0]}")
-            print("【第二天】主打平地森林與原民文化：")
-            print(f"  - 景點：{self.attractions['生態'][1]}、{self.attractions['文化'][1]}")
-        
-        print("\n*小提示：光復鄉適合騎單車，記得注意防曬和防蚊喔！*")
+            print(f"- 建議行程：上午前往【{data[pref][0]}】，下午造訪【{data[pref][1]}】。")
+        else:
+            print(f"- 第一天：深度體驗【{data[pref][0]}】與糖廠冰品。")
+            print(f"- 第二天：前往【{data[pref][1]}】享受森林浴與原民午餐。")
+            print(f"- 加碼推薦：不要錯過【{data[pref][2]}】！")
 
-# --- 執行程式 ---
-bot = GuangfuTravelBot()
+    except ValueError:
+        print("\n❌ 錯誤：『天數』請輸入數字（例如：1 或 2），不要輸入文字。")
+    except Exception as e:
+        print(f"\n❌ 發生未知錯誤: {e}")
 
-print("🏨 歡迎使用光復旅遊規劃系統")
-user_days = int(input("請問您預計待幾天？(1 或 2): "))
-user_pref = input("您偏好的旅遊風格？(文化/生態): ")
-
-if user_pref in ["文化", "生態"]:
-    bot.generate_plan(user_days, user_pref)
-else:
-    print("目前僅提供 '文化' 或 '生態' 模式，請重新執行。")
+if __name__ == "__main__":
+    start_app()
+    input("\n按 Enter 鍵結束程式...") # 防止視窗閃退
